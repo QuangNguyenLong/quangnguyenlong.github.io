@@ -37,7 +37,7 @@ Find $$f^*$$ minimizing the relative variance:
 
 $$
 \boxed{
-f^* = \argmin_{f}
+f^* = \underset{f}{\operatorname{arg\,min}} \,
 \frac{\mathbb V[Y_L]}{C_L^2}
 }
 $$
@@ -83,7 +83,7 @@ Therefore, the optimization is equivalent to finding $$ f^* (x) = exp(h^*(x))$$ 
 $$
 \boxed{
 \begin{aligned}
-h^* = \argmin_{h}\quad&
+h^* = \underset{h}{\operatorname{arg\,min}} \,\quad&
 \sum_{k=1}^{L}
 \log
 \frac{
