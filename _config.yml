@@ -24,8 +24,10 @@ navbar-links:
   Publications: "https://scholar.google.com/citations?user=pAhKnZQAAAAJ"
   # Projects: "https://github.com/quangnguyenlong"
   Projects:
-    - PCPREP: "https://quangnguyenlong.github.io/pcprep/"
-    - DPC Subjective Test: "https://quangnguyenlong.github.io/DynamicPointCloudSubjectiveTest/"
+    - filrg-pcprep: "https://github.com/filrg/pcprep"
+    - DPC Subjective Test: "https://github.com/QuangNguyenLong/DynamicPointCloudSubjectiveTest"
+    - filrg-pcc: "https://github.com/filrg/pcc"
+    - vvideojs: "https://quangnguyenlong.github.io/vvideojs/"
   About Me: "aboutme"
   # My failures: "failures"
   # Resources:
