@@ -9,36 +9,36 @@ mathjax: true
 
 ## 1. Statistical model
 
-Let $$x_1,\ldots,x_L\in\mathbb R$$ be deterministic constants.
+Let $$x_1,\ldots,x_L\in\mathbb R^L$$ be deterministic constants.
 
 Let $$E_1,\ldots,E_L$$ be independent random variables:
 
 $$
-E_k\overset{\mathrm{i.i.d.}}{\sim}\mathcal N(m,s^2),
+E_k\overset{\mathrm{i.i.d.}}{\sim}\mathcal N(\mu,\sigma^2) \quad \forall k \in \\{1,\ldots,L\\},
 $$
 
-where $$m\in\mathbb R$$ and $$s>0$$ are fixed parameters.
+where $$\mu, \sigma \in\mathbb R$$ are fixed parameters.
 
-Let $$f_L:\mathbb R\to(0,\infty)$$ be a deterministic function. Define
+Let $$f:\mathbb R\to \mathbb R$$ be a deterministic function. Define
 
 $$
-Y_L=\prod_{k=1}^{L}f_L(x_k+E_k)
+Y_L=\prod_{k=1}^{L}f(x_k+E_k)
 $$
 
 and the deterministic target
 
 $$
-C_L=\prod_{k=1}^{L}f_L(x_k).
+C_L=\prod_{k=1}^{L}f(x_k).
 $$
 
 ## 2. Constrained optimization
 
-Find $$f_L$$ minimizing the relative variance:
+Find $$f^*$$ minimizing the relative variance:
 
 $$
 \boxed{
-\min_{f_L}\quad
-\frac{\operatorname{Var}(Y_L)}{C_L^2}
+f^* = \argmin_{f}
+\frac{\mathbb V[Y_L]}{C_L^2}
 }
 $$
 
@@ -57,7 +57,7 @@ Assume $$0<C_L<\infty$$ and $$\mathbb E[Y_L^2]<\infty$$.
 Define the deterministic function
 
 $$
-h_L(x)=\log f_L(x).
+h(x)=\log f(x).
 $$
 
 By independence,
@@ -66,7 +66,7 @@ $$
 \mathbb E[Y_L]
 =
 \prod_{k=1}^{L}
-\mathbb E\left[e^{h_L(x_k+E_k)}\right],
+\mathbb E\left[e^{h(x_k+E_k)}\right],
 $$
 
 and
@@ -75,31 +75,31 @@ $$
 \mathbb E[Y_L^2]
 =
 \prod_{k=1}^{L}
-\mathbb E\left[e^{2h_L(x_k+E_k)}\right].
+\mathbb E\left[e^{2h(x_k+E_k)}\right].
 $$
 
-Therefore, the optimization is equivalent to
+Therefore, the optimization is equivalent to finding $$ f^* (x) = exp(h^*(x))$$ such that:
 
 $$
 \boxed{
 \begin{aligned}
-\min_{h_L}\quad&
+h^* = \argmin_{h}\quad&
 \sum_{k=1}^{L}
 \log
 \frac{
-\mathbb E\left[e^{2h_L(x_k+E_k)}\right]
+\mathbb E\left[e^{2h(x_k+E_k)}\right]
 }{
-\mathbb E\left[e^{h_L(x_k+E_k)}\right]^2
+\mathbb E\left[e^{h(x_k+E_k)}\right]^2
 }
 \\
 \text{subject to}\quad&
 \sum_{k=1}^{L}
 \left[
-\log\mathbb E\left[e^{h_L(x_k+E_k)}\right]
--h_L(x_k)
+\log\mathbb E\left[e^{h(x_k+E_k)}\right]
+-h(x_k)
 \right]=0.
 \end{aligned}
 }
 $$
 
-Here, $$x_k$$, $$m$$, $$s$$, and $$L$$ are deterministic; $$E_k$$ and $$Y_L$$ are random variables; $$f_L$$ and $$h_L$$ are deterministic functions to optimize.
+Here, $$x_k$$, $$m$$, $$s$$, and $$L$$ are deterministic; $$E_k$$ and $$Y_L$$ are random variables; $$f$$ and $$h$$ are deterministic functions to optimize.
